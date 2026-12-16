@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Manage Your Work</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>⚡ TaskFlow</h2>
+
+        <nav>
+            <button class="active" onclick="showSection('dashboard')">Dashboard</button>
+            <button onclick="showSection('tasks')">My Tasks</button>
+        </nav>
+
+        <button class="logout" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <div>
+                <p class="muted">Workspace / Overview</p>
+                <h1 id="welcome">Welcome Back!</h1>
+            </div>
+            <span class="avatar" id="avatar">U</span>
+        </header>
+
+        <section id="authSection" class="auth-card">
+            <h2 id="authTitle">Login to TaskFlow</h2>
+
+            <input id="name" placeholder="Your name" hidden>
+            <input id="email" type="email" placeholder="Email address">
+            <input id="password" type="password" placeholder="Password">
+
+            <button id="authButton" onclick="authenticate()">Login</button>
+
+            <p id="authMessage"></p>
+
+            <p class="switch">
+                New here?
+                <a href="#" onclick="toggleAuth()">Create an account</a>
+            </p>
+        </section>
+
+        <section id="appSection" hidden>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="pendingCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completedCount">0</h2>
+                </div>
+            </div>
+
+            <div class="task-form">
+                <h2>Create New Task</h2>
+
+                <input id="taskTitle" placeholder="What needs to be done?">
+                <input id="taskDescription" placeholder="Description (optional)">
+
+                <select id="priority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+
+                <button onclick="addTask()">+ Add Task</button>
+            </div>
+
+            <div class="task-heading">
+                <h2>My Tasks</h2>
+
+                <select id="filter" onchange="renderTasks()">
+                    <option value="All">All Tasks</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+
+        </section>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
