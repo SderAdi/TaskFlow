@@ -15,7 +15,7 @@ TaskFlow is a full-stack task management application built with the MERN stack. 
 
 | Technology | Purpose |
 |---|---|
-| React.js | Frontend |
+| html, css, js| Frontend |
 | Node.js | Backend Runtime |
 | Express.js | REST API |
 | MongoDB | Database |
